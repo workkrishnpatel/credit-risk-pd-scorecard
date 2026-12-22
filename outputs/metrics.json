@@ -1,0 +1,149 @@
+{
+  "seed": 42,
+  "n_applications": 8000,
+  "n_performance_rows": 176652,
+  "default_rate": 0.149125,
+  "lgd": 0.45,
+  "models": {
+    "woe_logistic_scorecard": {
+      "roc_auc": 0.7669194946332385,
+      "ks": 0.4035244757450768,
+      "average_precision": 0.37263271606998266,
+      "brier": 0.11050533945052789,
+      "accuracy": 0.81,
+      "precision": 0.3867403314917127,
+      "recall": 0.4697986577181208,
+      "f1": 0.42424242424242425,
+      "threshold": 0.2512989844291506
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.7683006175127564,
+      "ks": 0.4065883800345428,
+      "average_precision": 0.37454848977464394,
+      "brier": 0.11025979440224759,
+      "accuracy": 0.76,
+      "precision": 0.33454545454545453,
+      "recall": 0.6174496644295302,
+      "f1": 0.4339622641509434,
+      "threshold": 0.20075568539997474
+    },
+    "xgboost": {
+      "roc_auc": 0.7689433670612543,
+      "ks": 0.41371777379947794,
+      "average_precision": 0.3769902509802694,
+      "brier": 0.10988426352799459,
+      "accuracy": 0.789,
+      "precision": 0.36283185840707965,
+      "recall": 0.5503355704697986,
+      "f1": 0.43733333333333335,
+      "threshold": 0.23356188833713531
+    }
+  },
+  "primary_interpretable_model": "woe_logistic_scorecard",
+  "champion_model": "xgboost",
+  "gini_scorecard": 0.533838989266477,
+  "gini_champion": 0.5378867341225086,
+  "top_iv_features": [
+    {
+      "feature": "debt_to_income",
+      "iv": 0.5844513981298876
+    },
+    {
+      "feature": "leverage_ratio",
+      "iv": 0.4644322445174469
+    },
+    {
+      "feature": "bureau_score",
+      "iv": 0.11740513742625408
+    },
+    {
+      "feature": "loan_purpose",
+      "iv": 0.08667760769325752
+    },
+    {
+      "feature": "credit_utilization",
+      "iv": 0.06263139783381337
+    },
+    {
+      "feature": "employment_type",
+      "iv": 0.05585226194774241
+    },
+    {
+      "feature": "home_ownership",
+      "iv": 0.037022913619474226
+    },
+    {
+      "feature": "income_annual",
+      "iv": 0.03309940520435062
+    },
+    {
+      "feature": "thin_file_flag",
+      "iv": 0.029488789850465928
+    },
+    {
+      "feature": "num_delinq_24m",
+      "iv": 0.02085967868172852
+    }
+  ],
+  "scorecard_intercept": -0.009940647358051724,
+  "scorecard_coefficients": {
+    "woe_bureau_score": -0.9905697449799847,
+    "woe_credit_utilization": -0.9033803781924576,
+    "woe_debt_to_income": -0.6959418861512532,
+    "woe_num_delinq_24m": -0.9852270801426174,
+    "woe_months_on_file": -0.5932078195645638,
+    "woe_inquiries_6m": -0.8941231463000918,
+    "woe_leverage_ratio": -0.441940120833771,
+    "woe_income_annual": -0.8698625282448552,
+    "woe_age": -1.185300351235886,
+    "woe_employment_type": -1.0995375793953095,
+    "woe_loan_purpose": -1.1110178532937498,
+    "woe_home_ownership": -1.0351068817740898,
+    "woe_thin_file_flag": -0.6039924088316518
+  },
+  "recommended_cutoff": {
+    "cutoff": -0.2557841092348099,
+    "approval_rate": 0.801,
+    "n_approved": 1602.0,
+    "default_rate_approved": 0.09113607990012484,
+    "el_approved": 7716419.8643641975,
+    "el_rejected": 7514992.438688912,
+    "portfolio_el_if_all": 15231412.30305311,
+    "loss_avoided_by_rejects": 7514992.438688913,
+    "mean_exposure_approved": 90089.29525593009,
+    "total_exposure_approved": 144323051.0
+  },
+  "capital_style_impact": {
+    "baseline_approval_rate": 0.7005,
+    "baseline_el_approved": 5343656.871987462,
+    "baseline_default_rate": 0.07780157030692363,
+    "alt_approval_rate": 0.5,
+    "alt_el_approved": 2223435.133946131,
+    "alt_default_rate": 0.056,
+    "el_reduction": 3120221.738041331,
+    "el_reduction_pct": 0.5839113200546556
+  },
+  "segment_monitoring": {
+    "income_band_approval_gap": {
+      "metric": "approval_rate",
+      "min_segment": "Low",
+      "max_segment": "High",
+      "min_value": 0.4850574712643678,
+      "max_value": 0.7551020408163265,
+      "absolute_gap": 0.27004456955195866,
+      "ratio_max_over_min": 1.5567269561853176
+    },
+    "region_approval_gap": {
+      "metric": "approval_rate",
+      "min_segment": "West",
+      "max_segment": "East",
+      "min_value": 0.4908616187989556,
+      "max_value": 0.5521126760563381,
+      "absolute_gap": 0.061251057257382446,
+      "ratio_max_over_min": 1.1247827389871143
+    },
+    "note": "Segment checks are for model monitoring across income bands and region proxies. They are not a legal fairness determination and must be interpreted with policy context."
+  },
+  "test_size": 2000.0,
+  "train_size": 6000.0
+}

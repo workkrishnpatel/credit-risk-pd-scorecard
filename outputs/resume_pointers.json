@@ -1,0 +1,16 @@
+{
+  "bullets": [
+    "Built a WOE/IV logistic PD scorecard on 8,000 loans (14.9% default), reaching test AUC 0.767 and KS 0.404.",
+    "Matched XGBoost champion (AUC 0.769, KS 0.414) with an interpretable scorecard within 0.002 AUC on test set.",
+    "Calibrated PD probabilities (Brier 0.110) and monitored approval gaps across income bands and region proxies.",
+    "Optimized PD cutoffs to cut expected loss 58.4% versus a 70% approval baseline on held out portfolio loans.",
+    "Showed that rejecting high PD loans avoided about 7.5M EL at 80% approval with 9.1% approved default rate."
+  ],
+  "char_counts": [
+    106,
+    108,
+    109,
+    107,
+    106
+  ]
+}
